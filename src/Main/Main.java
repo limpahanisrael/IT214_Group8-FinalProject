@@ -10,6 +10,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.function.Supplier;
 
 public class Main extends JFrame {
 
@@ -44,10 +45,7 @@ public class Main extends JFrame {
                 "EMPLOYEE PAYROLL MANAGEMENT SYSTEM"
         );
 
-        systemTitle.setFont(
-                new Font("Arial", Font.BOLD, 24)
-        );
-
+        systemTitle.setFont(new Font("Arial", Font.BOLD, 24));
         systemTitle.setForeground(WHITE);
 
         JLabel subtitle = new JLabel(
@@ -172,25 +170,11 @@ public class Main extends JFrame {
         add(mainPanel);
 
         // BUTTON ACTIONS
-        employeeButton.addActionListener(e ->
-                openForm(new EmployeeForm())
-        );
-
-        attendanceButton.addActionListener(e ->
-                openForm(new AttendanceForm())
-        );
-
-        salaryButton.addActionListener(e ->
-                openForm(new SalaryRateForm())
-        );
-
-        payrollButton.addActionListener(e ->
-                openForm(new PayrollForm())
-        );
-
-        reportsButton.addActionListener(e ->
-                openForm(new PayrollReportForm())
-        );
+        employeeButton.addActionListener(e -> open(() -> new EmployeeForm()));
+        attendanceButton.addActionListener(e -> open(() -> new AttendanceForm()));
+        salaryButton.addActionListener(e -> open(() -> new SalaryRateForm()));
+        payrollButton.addActionListener(e -> open(() -> new PayrollForm()));
+        reportsButton.addActionListener(e -> open(() -> new PayrollReportForm()));
 
         exitButton.addActionListener(e -> exitSystem());
     }
@@ -205,9 +189,7 @@ public class Main extends JFrame {
         button.setLayout(new BorderLayout(5, 10));
         button.setBackground(WHITE);
         button.setFocusPainted(false);
-        button.setCursor(
-                new Cursor(Cursor.HAND_CURSOR)
-        );
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         button.setBorder(
                 BorderFactory.createCompoundBorder(
@@ -226,10 +208,7 @@ public class Main extends JFrame {
                 "</div></html>"
         );
 
-        titleLabel.setFont(
-                new Font("Arial", Font.BOLD, 16)
-        );
-
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 16));
         titleLabel.setForeground(DARK_BLUE);
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -239,10 +218,7 @@ public class Main extends JFrame {
                 "</div></html>"
         );
 
-        descriptionLabel.setFont(
-                new Font("Arial", Font.PLAIN, 12)
-        );
-
+        descriptionLabel.setFont(new Font("Arial", Font.PLAIN, 12));
         descriptionLabel.setForeground(Color.DARK_GRAY);
         descriptionLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -252,11 +228,21 @@ public class Main extends JFrame {
         return button;
     }
 
-    // OPEN SELECTED FORM
-    private void openForm(JFrame form) {
+    // OPEN SELECTED FORM (shows an error dialog if it fails)
+    private void open(Supplier<JFrame> supplier) {
 
-        form.setLocationRelativeTo(this);
-        form.setVisible(true);
+        try {
+            JFrame form = supplier.get();
+            form.setLocationRelativeTo(this);
+            form.setVisible(true);
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Could not open form:\n" + ex
+            );
+        }
     }
 
     // EXIT SYSTEM

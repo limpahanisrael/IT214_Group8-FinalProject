@@ -28,7 +28,7 @@ public class SalaryRateDAO {
 
             return pst.executeUpdate() > 0;
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
             return false;
         }
@@ -66,7 +66,7 @@ public class SalaryRateDAO {
                 rates.add(rate);
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
         }
 
@@ -92,7 +92,7 @@ public class SalaryRateDAO {
 
             return pst.executeUpdate() > 0;
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
             return false;
         }
@@ -110,7 +110,7 @@ public class SalaryRateDAO {
 
             return pst.executeUpdate() > 0;
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
             return false;
         }
@@ -155,7 +155,7 @@ public class SalaryRateDAO {
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
         }
 

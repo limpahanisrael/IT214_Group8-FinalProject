@@ -153,7 +153,7 @@ public class PayrollDAO {
                 return pst.executeUpdate() > 0;
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             System.out.println("Payroll generation failed.");
             e.printStackTrace();
             return false;
@@ -180,7 +180,7 @@ public class PayrollDAO {
                 payrollList.add(mapPayroll(rs));
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
         }
 
@@ -214,7 +214,7 @@ public class PayrollDAO {
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             e.printStackTrace();
         }
 

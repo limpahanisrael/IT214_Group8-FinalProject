@@ -1,4 +1,3 @@
-
 package database;
 
 import java.sql.Connection;
@@ -8,23 +7,23 @@ import java.sql.SQLException;
 public class DBConnection {
 
     private static final String URL =
-        "jdbc:mysql://localhost:3306/employee_payroll";
+        "jdbc:mysql://localhost:3306/employee_payroll"
+        + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
 
     private static final String USER = "root";
 
-    private static final String PASSWORD = "your_mysql_password";
+    // CHANGE THIS to your real MySQL password
+    private static final String PASSWORD = "";
 
     public static Connection getConnection() {
 
         try {
-            return DriverManager.getConnection(
-                URL, USER, PASSWORD
-            );
+            return DriverManager.getConnection(URL, USER, PASSWORD);
 
         } catch (SQLException e) {
-            System.out.println(
-                "Database connection failed: " + e.getMessage()
-            );
+            e.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(null,
+                "Database connection failed:\n" + e.getMessage());
             return null;
         }
     }

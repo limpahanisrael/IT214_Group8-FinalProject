@@ -77,7 +77,7 @@ public class EmployeeDAO {
                 employees.add(employee);
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             System.out.println("Get Employees Error: " + e.getMessage());
         }
 
@@ -127,7 +127,7 @@ public class EmployeeDAO {
 
             return pst.executeUpdate() > 0;
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             System.out.println("Delete Employee Error: " + e.getMessage());
             return false;
         }
@@ -181,7 +181,7 @@ public class EmployeeDAO {
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (SQLException | NullPointerException e) {
             System.out.println("Search Employee Error: " + e.getMessage());
         }
 

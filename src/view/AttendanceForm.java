@@ -45,7 +45,7 @@ public class AttendanceForm extends JFrame {
         employeeMap = new HashMap<>();
 
         setTitle("Employee Payroll System - Attendance");
-        setSize(1150, 750);
+        setSize(1150, 820);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -193,6 +193,7 @@ public class AttendanceForm extends JFrame {
                 ListSelectionModel.SINGLE_SELECTION);
 
         JScrollPane scrollPane = new JScrollPane(attendanceTable);
+        scrollPane.setPreferredSize(new Dimension(1000, 190));
 
         JPanel tablePanel = new JPanel(new BorderLayout());
 
@@ -286,6 +287,12 @@ public class AttendanceForm extends JFrame {
         return employeeMap.get(selected);
     }
 
+    // PARSE TIME (accepts 7:00 and 07:00)
+    private LocalTime parseTime(String text) {
+        return LocalTime.parse(text,
+                java.time.format.DateTimeFormatter.ofPattern("H:mm"));
+    }
+
     // CALCULATE ATTENDANCE HOURS
     private void calculateAttendance() {
 
@@ -299,10 +306,10 @@ public class AttendanceForm extends JFrame {
                 return;
             }
 
-            LocalTime timeIn = LocalTime.parse(
+            LocalTime timeIn = parseTime(
                     txtTimeIn.getText().trim());
 
-            LocalTime timeOut = LocalTime.parse(
+            LocalTime timeOut = parseTime(
                     txtTimeOut.getText().trim());
 
             Attendance attendance = new Attendance();
@@ -349,10 +356,10 @@ public class AttendanceForm extends JFrame {
 
         if ("Present".equals(status)) {
 
-            LocalTime timeIn = LocalTime.parse(
+            LocalTime timeIn = parseTime(
                     txtTimeIn.getText().trim());
 
-            LocalTime timeOut = LocalTime.parse(
+            LocalTime timeOut = parseTime(
                     txtTimeOut.getText().trim());
 
             attendance.setTimeIn(timeIn);

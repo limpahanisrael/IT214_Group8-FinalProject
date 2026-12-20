@@ -33,7 +33,7 @@ public class EmployeeForm extends JFrame {
         employeeDAO = new EmployeeDAO();
 
         setTitle("Employee Payroll Management System - Employees");
-        setSize(1100, 700);
+        setSize(1100, 800);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -161,6 +161,7 @@ public class EmployeeForm extends JFrame {
                 ListSelectionModel.SINGLE_SELECTION);
 
         JScrollPane scrollPane = new JScrollPane(employeeTable);
+        scrollPane.setPreferredSize(new Dimension(1000, 190));
 
         JPanel tablePanel = new JPanel(new BorderLayout());
 
